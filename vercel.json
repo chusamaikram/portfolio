@@ -1,5 +1,13 @@
 {
   "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://your-render-service.onrender.com/api/$1"
+    },
+    {
+      "source": "/media/(.*)",
+      "destination": "https://your-render-service.onrender.com/media/$1"
+    },
     { "source": "/(.*)", "destination": "/" }
   ]
 }

@@ -604,7 +604,7 @@ export const SettingsView = ({
           <div className="space-y-2 text-xs font-mono">
             <div className="flex justify-between p-2 rounded bg-white/5">
               <span className="text-slate-400">Target BaseURL:</span>
-              <span className="text-cyan-300">{API_BASE_URL}</span>
+              <span className="text-cyan-300">{API_BASE_URL || 'Same-Origin (/api)'}</span>
             </div>
             <div className="flex justify-between p-2 rounded bg-white/5">
               <span className="text-slate-400">Endpoints:</span>
