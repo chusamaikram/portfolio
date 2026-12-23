@@ -551,8 +551,8 @@ export const SettingsView = ({
                 },
                 {
                   id: 'brain',
-                  title: 'AI Neural Core',
-                  desc: 'Organic anatomical brain lobes, cursor-reactive parallax tilt & synaptic glow',
+                  title: 'Holographic Particle Sphere',
+                  desc: 'Circular lattice particle sphere with tilted volumetric orbital cloud & cyan-blue bloom',
                 },
                 {
                   id: 'globe',

@@ -63,7 +63,7 @@ export const LoginPage = () => {
 
     try {
       await login(username, password);
-      const destination = location.state?.from?.pathname || '/dashboard';
+      const destination = location.state?.from?.pathname || '/admin/dashboard';
       navigate(destination, { replace: true });
     } catch (err) {
       setError(
