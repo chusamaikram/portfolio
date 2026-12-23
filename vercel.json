@@ -2,11 +2,11 @@
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": "https://your-render-service.onrender.com/api/$1"
+      "destination": "https://portfolio-flcz.onrender.com/api/$1"
     },
     {
       "source": "/media/(.*)",
-      "destination": "https://your-render-service.onrender.com/media/$1"
+      "destination": "https://portfolio-flcz.onrender.com/media/$1"
     },
     { "source": "/(.*)", "destination": "/" }
   ]
