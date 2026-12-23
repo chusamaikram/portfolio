@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
-import { Shield, Key, User, ArrowLeft, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { Shield, Key, User, ArrowLeft, AlertCircle } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.jsx';
 import GlassCard from '../../components/ui/GlassCard.jsx';
 import NeonButton from '../../components/ui/NeonButton.jsx';
 
 export const LoginPage = () => {
-  const [username, setUsername] = useState('admin');
-  const [password, setPassword] = useState('admin123');
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
   const [error, setError] = useState(null);
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
@@ -38,6 +38,7 @@ export const LoginPage = () => {
   };
 
   const handleChange = (field, val) => {
+    if (error) setError(null);
     if (field === 'username') setUsername(val);
     if (field === 'password') setPassword(val);
 
@@ -62,15 +63,21 @@ export const LoginPage = () => {
     setIsSubmitting(true);
 
     try {
-      await login(username, password);
+      await login(username.trim(), password);
       const destination = location.state?.from?.pathname || '/admin/dashboard';
       navigate(destination, { replace: true });
     } catch (err) {
-      setError(
+      const status = err.response?.status;
+      const serverDetail =
         err.response?.data?.detail ||
-          err.response?.data?.message ||
-          'Authentication failed. Use admin / admin123 for demo mode.'
-      );
+        err.response?.data?.message ||
+        err.response?.data?.non_field_errors?.[0];
+
+      if (status === 401 || status === 400 || !err.response) {
+        setError('Invalid username or password. Please check your credentials and try again.');
+      } else {
+        setError(serverDetail || 'Unable to sign in right now. Please try again.');
+      }
     } finally {
       setIsSubmitting(false);
     }
@@ -132,10 +139,11 @@ export const LoginPage = () => {
               </div>
               <input
                 type="text"
+                autoComplete="username"
                 value={username}
                 onChange={(e) => handleChange('username', e.target.value)}
                 onBlur={() => handleBlur('username')}
-                placeholder="admin"
+                placeholder="Enter username"
                 className={`w-full bg-slate-900/90 border rounded-xl px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none font-mono transition-all ${
                   touched.username && errors.username
                     ? 'border-rose-500/60 bg-rose-950/10 focus:border-rose-500'
@@ -159,10 +167,11 @@ export const LoginPage = () => {
               </div>
               <input
                 type="password"
+                autoComplete="current-password"
                 value={password}
                 onChange={(e) => handleChange('password', e.target.value)}
                 onBlur={() => handleBlur('password')}
-                placeholder="••••••••"
+                placeholder="Enter password"
                 className={`w-full bg-slate-900/90 border rounded-xl px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none font-mono transition-all ${
                   touched.password && errors.password
                     ? 'border-rose-500/60 bg-rose-950/10 focus:border-rose-500'
@@ -187,19 +196,6 @@ export const LoginPage = () => {
               Verify & Enter Console
             </NeonButton>
           </form>
-
-          {/* Quick Demo Credentials helper */}
-          <div className="mt-8 pt-6 border-t border-white/10 text-center">
-            <div className="text-[11px] font-mono text-slate-400 mb-2">
-              EVALUATOR DEMO CREDENTIALS:
-            </div>
-            <div className="inline-flex items-center gap-3 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-mono text-cyan-300">
-              <span>user: <strong className="text-white">admin</strong></span>
-              <span className="text-white/20">•</span>
-              <span>pass: <strong className="text-white">admin123</strong></span>
-            </div>
-          </div>
-
         </GlassCard>
       </div>
     </div>

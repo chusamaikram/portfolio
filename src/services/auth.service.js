@@ -28,14 +28,15 @@ export const authService = {
       localStorage.setItem(LOCAL_USER_KEY, JSON.stringify(user));
       return { user, token };
     } catch (error) {
-      // Offline / Developer Demo Fallback
-      const isDemo =
-        (credentials.username === 'admin' && credentials.password === 'admin123') ||
-        (credentials.username === 'usama' && credentials.password === 'admin123') ||
-        error.code === 'ERR_NETWORK' ||
-        error.message?.includes('Network Error');
+      // Offline fallback when backend server is unreachable
+      const isNetworkDown =
+        !error.response &&
+        (error.code === 'ERR_NETWORK' || error.message?.includes('Network Error'));
+      const isValidDemoCreds =
+        (credentials.username === 'admin' || credentials.username === 'usama') &&
+        credentials.password === 'admin123';
 
-      if (isDemo && credentials.password === 'admin123') {
+      if (isNetworkDown && isValidDemoCreds) {
         const mockToken = 'mock-jwt-access-token-usama-architect';
         const mockUser = {
           id: 1,
