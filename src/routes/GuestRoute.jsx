@@ -18,8 +18,8 @@ export const GuestRoute = ({ children }) => {
   }
 
   if (isAuthenticated) {
-    // If user arrived with a redirect state, return them there, otherwise to /dashboard
-    const origin = location.state?.from?.pathname || '/dashboard';
+    // If user arrived with a redirect state, return them there, otherwise to /admin/dashboard
+    const origin = location.state?.from?.pathname || '/admin/dashboard';
     return <Navigate to={origin} replace />;
   }
 

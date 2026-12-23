@@ -2,10 +2,10 @@ import React, { useState, useEffect, Suspense } from 'react';
 import HologramLoader from './HologramLoader.jsx';
 import portfolioService from '../../services/portfolio.service.js';
 
-// Lazy-load the 3 3D visual variants for zero-lag code splitting
+// Lazy-load the 3D visual variants for zero-lag code splitting
 const TechGadgetHologram = React.lazy(() => import('./TechGadgetHologram.jsx'));
-const HeroHologram = React.lazy(() => import('./HeroHologram.jsx'));
 const TechGlobeHologram = React.lazy(() => import('./TechGlobeHologram.jsx'));
+const DigitalSphere = React.lazy(() => import('../DigitalSphere/DigitalSphere.jsx'));
 
 export const HeroVisualContainer = ({ initialVisualType }) => {
   const [activeVisual, setActiveVisual] = useState(initialVisualType || 'globe');
@@ -27,17 +27,24 @@ export const HeroVisualContainer = ({ initialVisualType }) => {
     loadVisualSetting();
 
     // Listen to local storage or profile updates from dashboard in same session
-    const handleStorageChange = () => {
+    const handleProfileSync = (e) => {
+      const detailProfile = e?.detail;
+      if (detailProfile?.hero_visual_type) {
+        setActiveVisual(detailProfile.hero_visual_type);
+        return;
+      }
       const syncProfile = portfolioService.getProfileInfoSync();
       if (syncProfile?.hero_visual_type) {
         setActiveVisual(syncProfile.hero_visual_type);
       }
     };
 
-    window.addEventListener('storage', handleStorageChange);
+    window.addEventListener('storage', handleProfileSync);
+    window.addEventListener('portfolio_profile_updated', handleProfileSync);
     return () => {
       isMounted = false;
-      window.removeEventListener('storage', handleStorageChange);
+      window.removeEventListener('storage', handleProfileSync);
+      window.removeEventListener('portfolio_profile_updated', handleProfileSync);
     };
   }, []);
 
@@ -45,8 +52,13 @@ export const HeroVisualContainer = ({ initialVisualType }) => {
     <div className="relative w-full flex items-center justify-center">
       <Suspense fallback={<HologramLoader />}>
         {activeVisual === 'laptop' && <TechGadgetHologram />}
-        {activeVisual === 'brain' && <HeroHologram />}
-        {(activeVisual === 'globe' || activeVisual === 'sphere' || activeVisual === 'mobile') && <TechGlobeHologram />}
+        {(activeVisual === 'brain' || activeVisual === 'sphere') && (
+          <DigitalSphere
+            embedded
+            className="w-full h-[500px] sm:h-[560px] md:h-[620px] lg:h-[660px] -translate-y-6 sm:-translate-y-10 lg:-translate-y-14"
+          />
+        )}
+        {(activeVisual === 'globe' || activeVisual === 'mobile') && <TechGlobeHologram />}
       </Suspense>
     </div>
   );

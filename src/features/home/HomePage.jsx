@@ -1,13 +1,14 @@
-import React, { useState } from 'react';
+import React, { useState, Suspense, lazy } from 'react';
 import Navbar from '../../components/layout/Navbar.jsx';
 import Footer from '../../components/layout/Footer.jsx';
 import HeroSection from './HeroSection.jsx';
 import TechMarqueeSlider from '../../components/ui/TechMarqueeSlider.jsx';
-import AboutBento from './AboutBento.jsx';
-import ProjectsGrid from './ProjectsGrid.jsx';
-import TestimonialsSection from './TestimonialsSection.jsx';
-import ContactSection from './ContactSection.jsx';
-import AIChatTerminal from './AIChatTerminal.jsx';
+
+const AboutBento = lazy(() => import('./AboutBento.jsx'));
+const ProjectsGrid = lazy(() => import('./ProjectsGrid.jsx'));
+const TestimonialsSection = lazy(() => import('./TestimonialsSection.jsx'));
+const ContactSection = lazy(() => import('./ContactSection.jsx'));
+const AIChatTerminal = lazy(() => import('./AIChatTerminal.jsx'));
 export const HomePage = () => {
   const [isAiOpen, setIsAiOpen] = useState(false);
 
@@ -26,20 +27,24 @@ export const HomePage = () => {
       <main className="relative z-10">
         <HeroSection onOpenAiChat={() => setIsAiOpen(true)} />
         <TechMarqueeSlider />
-        <AboutBento />
-        <ProjectsGrid onOpenAiChat={() => setIsAiOpen(true)} />
-        <TestimonialsSection />
-        <ContactSection />
+        <Suspense fallback={null}>
+          <AboutBento />
+          <ProjectsGrid onOpenAiChat={() => setIsAiOpen(true)} />
+          <TestimonialsSection />
+          <ContactSection />
+        </Suspense>
       </main>
 
       <Footer />
 
       {/* Floating Holographic AI Terminal */}
-      <AIChatTerminal
-        isOpen={isAiOpen}
-        onClose={() => setIsAiOpen(false)}
-        onToggle={(state) => setIsAiOpen(state !== undefined ? state : !isAiOpen)}
-      />
+      <Suspense fallback={null}>
+        <AIChatTerminal
+          isOpen={isAiOpen}
+          onClose={() => setIsAiOpen(false)}
+          onToggle={(state) => setIsAiOpen(state !== undefined ? state : !isAiOpen)}
+        />
+      </Suspense>
     </div>
   );
 };

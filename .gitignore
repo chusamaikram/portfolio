@@ -1,8 +1,26 @@
-node_modules
+# Dependencies & Build Outputs
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# Environment & Secrets (never push)
+.env
+.env.*
+!.env.example
 backend/.env
+
+# Backend Database, Static & Python Artifacts
 backend/db.sqlite3
+backend/staticfiles/
 __pycache__/
 *.py[cod]
-backend/staticfiles/
 venv/
 .venv/
+
+# Logs & Editor / OS Files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
